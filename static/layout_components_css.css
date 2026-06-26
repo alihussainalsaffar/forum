@@ -1,0 +1,146 @@
+/* Container */
+.container {
+  /* Fill the full viewport height, accounting for mobile browser UI */
+  min-height: 100dvh;
+  position: relative;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* Floating background shapes */
+.floating-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.shape {
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(45deg, var(--shape-gradient-start), var(--shape-gradient-end));
+  opacity: var(--shape-opacity);
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 80px;
+  height: 80px;
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 120px;
+  height: 120px;
+  top: 20%;
+  right: 15%;
+  animation-delay: 2s;
+}
+
+.shape-3 {
+  width: 60px;
+  height: 60px;
+  bottom: 30%;
+  left: 20%;
+  animation-delay: 4s;
+}
+
+.shape-4 {
+  width: 100px;
+  height: 100px;
+  bottom: 10%;
+  right: 10%;
+  animation-delay: 1s;
+}
+
+/* Header */
+.header {
+  position: relative;
+  z-index: 10;
+  padding: 1.5rem;
+  animation: fadeInUp 0.8s ease-out;
+  /* Added flex layout for header with space between logo and dark mode toggle */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* User info block centered in header */
+.user-info {
+  position: absolute;
+  left: 50%;
+  top: 1.1rem;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.75rem;
+  background: var(--background-color);
+  color: var(--text-color);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(var(--black-rgb), 0.06);
+  white-space: nowrap;
+}
+
+.user-info .user-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  object-fit: cover;
+  display: block;
+}
+
+.user-info .user-name {
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  padding: 0.5rem;
+  background: var(--primary-color);
+  border-radius: 0.5rem;
+  color: var(--on-primary-color);
+  animation: pulseGlow 2s ease-in-out infinite;
+}
+
+.logo-text {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-color);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-left: auto;
+}
+
+/* Main content */
+.main-content {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: calc(100vh - 120px);
+}
+
+.login-wrapper {
+  width: 100%;
+  max-width: 28rem;
+}

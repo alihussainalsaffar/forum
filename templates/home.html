@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Community - Home</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body class="home-page dark-mode">
+    <div class="container">
+
+        <!-- Floating background shapes -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                    </svg>
+                </div>
+                <span class="logo-text">Forum</span>
+            </div>
+
+            {{if .UserLoggedIn}}
+            <div class="user-info" aria-live="polite">
+                <img class="user-avatar" src="/static/Login.png" alt="User" />
+                <span class="user-name">{{.Username}}</span>
+            </div>
+            {{end}}
+
+            <div class="hero-actions mb-1">
+                {{if .UserLoggedIn}}
+                <form method="post" action="/logout" class="mb-05">
+                    <button type="submit" class="login-btn w-100">Logout</button>
+                </form>
+                {{else}}
+                <form method="post" action="/login" class="mb-05">
+                    <button type="submit" class="login-btn w-100">Login / Register</button>
+                </form>
+                {{end}}
+            </div>
+        </header>
+
+        <!-- Error Message -->
+        {{ if .ErrorMessage }}
+        <div class="error-box">
+            <p style="color: red; text-align: center;"><strong>{{ .ErrorMessage }}</strong></p>
+        </div>
+
+        {{ end }}
+
+        <!-- Main content -->
+        <main class="home-main">
+            <div class="posts-wrap">
+                <!-- Left: Filtering (25%) -->
+                <aside class="flex-basis-25" style="margin-right: auto; margin-left: auto;">
+                    {{if .UserLoggedIn}}
+                    <section class="user-filters">
+                        <form action="/filter?filter=myposts" method="post">
+                            <button type="submit" class="submit-btn w-100 mt-05">My Posts</button>
+                        </form>
+
+                        <form action="/filter?filter=mylikes" method="post">
+                            <button type="submit" class="submit-btn w-100 mt-05">My Liked Posts</button>
+                        </form>
+
+                    </section>
+                    {{end}}
+                    <section class="filter-section">
+                        <p class="form-label mb-05">Filter by Category</p>
+                        <form method="get" action="/filter">
+                            {{range .Categories}}
+                            <label class="checkbox-label">
+                                <input type="checkbox" name="category" value="{{.}}"> {{.}}
+                            </label><br>
+                            {{end}}
+                            <button type="submit" class="submit-btn w-100 mt-05">Apply</button>
+                        </form>
+                        <div class="new-post-box">
+                            {{if .UserLoggedIn}}
+                            <form action="/create-post" method="get">
+                                <button type="submit" class="submit-btn w-100 mt-05">New Post</button>
+                            </form>
+                            {{end}}
+                        </div>
+                    </section>
+                </aside>
+
+                <!-- Main: Posts (45%) -->
+                <section class="flex-basis-45" style="margin-right: 10vw; margin-left: 10vw;">
+                    <div>
+                        {{range .Posts}}
+                        <div class="post-card-fixed">
+                            <article class="discussion-card post-card">
+                                <div class="discussion-header post-header">
+                                    <div class="discussion-avatar">
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                            <circle cx="12" cy="7" r="4" />
+                                        </svg>
+                                    </div>
+                                    <div class="discussion-meta">
+                                        <span class="discussion-author">{{.Author}}</span>
+                                        <span class="discussion-time post-meta"></span>
+                                    </div>
+                                </div>
+                                <a href="/post/{{.ID}}" class="discussion-title post-title">{{.Title}}</a>
+                                {{if .Categories}}
+                                <p class="categories-line"><span class="cat-label">Categories:</span> <span
+                                        class="cat-names">{{.Categories}}</span></p>
+                                {{end}}
+                                <p class="discussion-excerpt post-excerpt">{{.Content}}</p>
+                                <div class="discussion-stats post-stats">
+                                    <span class="stat-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                        </svg>
+                                        {{.CommentCount}} replies
+                                    </span>
+                                    <span class="stat-item">
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                                            <path
+                                                d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7z" />
+                                        </svg>
+                                        {{.LikeCount}} likes
+                                    </span>
+                                </div>
+                                <div class="hero-actions post-actions"
+                                    style="margin-top:1rem; margin-left: auto; margin-right: auto;">
+                                    <a href="/post/{{.ID}}" class="cta-btn secondary">View Post</a>
+                                </div>
+                            </article>
+                        </div>
+                        {{else}}
+                        <p class="post-message" style="text-align:center;">No posts yet. <a class="post-message-link"
+                                href="/create-post">Be the first to post!</a></p>
+                        {{end}}
+                    </div>
+                </section>
+
+
+            </div>
+        </main>
+    </div>
+
+
+</body>
+
+</html>

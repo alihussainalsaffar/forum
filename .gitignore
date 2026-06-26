@@ -1,0 +1,34 @@
+# Compiled binaries & build output
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+/bin/
+
+# Databases (recreated on run)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Go workspace
+go.work
+go.work.sum
+
+# Environment & secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Cloud / editor / OS junk
+*.cloud
+.cloud/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+__MACOSX/

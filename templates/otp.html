@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Community - OTP Verification</title>
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <!-- Floating background shapes -->
+        <div class="floating-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                    </svg>
+                </div>
+                <h1 class="logo-text">Forum</h1>
+            </div>
+            <form method="GET" action="/login">
+                <button type="submit" class="top-btn">Back To Login</button>
+            </form>
+        </header>
+
+        <!-- Main content -->
+        <main class="main-content">
+            <div class="login-wrapper">
+                <!-- Welcome section -->
+                <div class="welcome-section">
+                    <div class="welcome-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M9 12l2 2l4 -4" />
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                    </div>
+                    <h2 class="welcome-title">Verify Your Identity</h2>
+                    <p class="welcome-description">Enter the 6-digit code sent to your email to complete registration.</p>
+                </div>
+
+                <!-- OTP Verification Form -->
+                <div class="login-card">
+                    <div class="card-header">
+                        <h3 class="card-title">OTP Verification</h3>
+                        <p class="card-description">Check your inbox and enter the code below</p>
+                    </div>
+
+                    <div class="card-content">
+                        <form class="login-form" action="/verify-otp" method="POST">
+                            <!-- OTP field -->
+                            <div class="form-group">
+                                <label for="otp" class="form-label">OTP Code</label>
+                                <input type="text" id="otp" name="otp" class="form-input"
+                                    placeholder="Enter the 6-digit code" required pattern="\d{6}" maxlength="6">
+                            </div>
+
+                            <!-- Submit button -->
+                            <button type="submit" class="submit-btn">
+                                Verify
+                            </button>
+                        </form>
+
+                        <!-- Resend OTP link -->
+                        <div class="form-footer">
+                            <form method="GET" action="/register">
+                                <button type="submit" class="guest-btn">
+                                    <svg class="guest-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                                        stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10a9 9 0 1 0-9 9" />
+                                        <polyline points="21 10 21 3 14 3" />
+                                    </svg>
+                                    Back to Registeration
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+</body>
+
+</html>

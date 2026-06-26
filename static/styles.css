@@ -1,0 +1,45 @@
+@import url('reset_base_css.css');
+@import url('layout_components_css.css');
+@import url('form_elements_css.css');
+@import url('buttons_css.css');
+@import url('cards_sections_css.css');
+@import url('home_page_css.css');
+@import url('page_specific_css.css');
+@import url('post_page_css.css');
+@import url('like_dislike_animations_css.css');
+@import url('utilities_animations_css.css');
+@import url('responsive_dark_mode_css.css');
+
+/* Comment like/dislike buttons */
+.comment-like-dislike-container {
+    margin-top: 10px;
+}
+
+.comment-like-dislike-container .like-btn,
+.comment-like-dislike-container .dislike-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.comment-like-dislike-container .like-btn svg,
+.comment-like-dislike-container .dislike-btn svg {
+    width: 12px;
+    height: 12px;
+}
+
+.comment-like-dislike-container .like-text-content,
+.comment-like-dislike-container .dislike-text-content {
+    font-size: 12px;
+}
+
+html,
+body {
+    overflow-wrap: break-word;
+    text-decoration: none;
+}
+
+* {
+    overflow-wrap: break-word;
+    text-decoration: none;
+}

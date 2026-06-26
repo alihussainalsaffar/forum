@@ -1,0 +1,375 @@
+/* Error Page */
+  .error-page .error-container {
+    max-width: 500px;
+    width: 95vw;
+    margin: 10vh auto;
+    background: #0b1220;
+    padding: 6vw 5vw;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(var(--danger-rgb), 0.5);
+    color: #ff6b6b;
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    user-select: none;
+  }
+
+  .error-page .error-container h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    margin-bottom: 20px;
+    color: #ff4c4c;
+  }
+
+  .error-page .error-container p {
+    font-size: 1.1rem;
+    margin: 12px 0;
+    word-break: break-word;
+  }
+
+  .error-page .error-container button {
+    margin-top: 30px;
+    padding: 12px 24px;
+    font-size: 1rem;
+    background-color: #ff4c4c;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+  }
+
+  .error-page .error-container button:hover,
+  .error-page .error-container button:focus {
+    background-color: #e03b3b;
+    outline: none;
+  }
+
+  /* Register Page Dark Mode */
+.register-page {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(135deg, #0d1117 0%, #090b10 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.register-page .container {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.register-page .floating-shapes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.register-page .shape {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(129, 140, 248, 0.1);
+  animation: float 20s infinite ease-in-out;
+}
+
+.register-page .shape-1 { width: 80px; height: 80px; top: 20%; left: 10%; animation-delay: 0s; }
+.register-page .shape-2 { width: 120px; height: 120px; top: 60%; right: 10%; animation-delay: -5s; }
+.register-page .shape-3 { width: 60px; height: 60px; top: 80%; left: 20%; animation-delay: -10s; }
+.register-page .shape-4 { width: 100px; height: 100px; top: 30%; right: 30%; animation-delay: -15s; }
+
+.register-page .header {
+  position: relative;
+  z-index: 10;
+  padding: 2rem;
+  text-align: center;
+}
+
+.register-page .logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.register-page .logo-icon {
+  color: #cbd5e1;
+  background: rgba(129, 140, 248, 0.2);
+  padding: 0.75rem;
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+}
+
+.register-page .logo-text {
+  color: #cbd5e1;
+  font-size: 2rem;
+  font-weight: 700;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.register-page .main-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  position: relative;
+  z-index: 10;
+}
+
+.register-page .login-wrapper {
+  width: 100%;
+  max-width: 500px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.register-page .welcome-section {
+  text-align: center;
+  color: #cbd5e1;
+}
+
+.register-page .welcome-icon {
+  display: inline-flex;
+  padding: 1rem;
+  background: rgba(129, 140, 248, 0.2);
+  border-radius: 16px;
+  backdrop-filter: blur(10px);
+  margin-bottom: 1rem;
+}
+
+.register-page .welcome-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  color: #cbd5e1;
+}
+
+.register-page .welcome-description {
+  font-size: 1.1rem;
+  opacity: 0.9;
+  line-height: 1.6;
+  color: #94a3b8;
+}
+
+.register-page .login-card {
+  background: rgba(15, 23, 42, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.register-page .card-header {
+  padding: 2rem 2rem 1rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.1), rgba(139, 92, 246, 0.1));
+}
+
+.register-page .card-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #cbd5e1;
+  margin-bottom: 0.5rem;
+}
+
+.register-page .card-description {
+  color: #94a3b8;
+  font-size: 1rem;
+}
+
+.register-page .card-content {
+  padding: 1rem 2rem 2rem 2rem;
+}
+
+.register-page .login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.register-page .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.register-page .form-label {
+  font-weight: 600;
+  color: #cbd5e1;
+  font-size: 0.9rem;
+}
+
+.register-page .form-input {
+  padding: 0.75rem 1rem;
+  border: 2px solid #334155;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+  background: #0f172a;
+  color: #cbd5e1;
+}
+
+.register-page .form-input:focus {
+  outline: none;
+  border-color: #818cf8;
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.2);
+}
+
+.register-page .form-input::placeholder {
+  color: #94a3b8;
+}
+
+.register-page .submit-btn {
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #818cf8 0%, #8b5cf6 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.register-page .submit-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(129, 140, 248, 0.3);
+}
+
+.register-page .submit-btn:active {
+  transform: translateY(0);
+}
+
+.register-page .form-footer {
+  margin-top: 1.5rem;
+  text-align: center;
+  color: #94a3b8;
+}
+
+/* Register page guest button enhancement */
+.register-page .guest-btn {
+  background: rgba(30, 41, 59, 0.6);
+  border: 1px solid rgba(129, 140, 248, 0.3);
+  color: #cbd5e1;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.register-page .guest-btn:hover {
+  background: rgba(129, 140, 248, 0.2);
+  border-color: rgba(129, 140, 248, 0.5);
+  color: #e5e7eb;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(129, 140, 248, 0.25);
+}
+
+.register-page .guest-icon {
+  color: #818cf8;
+  transition: transform 0.3s ease;
+}
+
+.register-page .guest-btn:hover .guest-icon {
+  transform: scale(1.1);
+}
+
+/* Register page form enhancements */
+.register-page .form-input:valid {
+  border-color: rgba(16, 185, 129, 0.5);
+}
+
+.register-page .form-input:invalid:not(:placeholder-shown) {
+  border-color: rgba(239, 68, 68, 0.5);
+}
+
+/* Password strength indicator placeholder */
+.register-page .password-strength {
+  height: 3px;
+  background: rgba(129, 140, 248, 0.1);
+  border-radius: 2px;
+  margin-top: 0.25rem;
+  overflow: hidden;
+}
+
+.register-page .password-strength::after {
+  content: '';
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg, #ef4444, #f59e0b, #10b981);
+  width: 0%;
+  transition: width 0.3s ease;
+}
+/* Filter Page */
+.filter-page {
+  /* Card height sized to fit: 2-line title + 3-line excerpt + author + button */
+  --filter-card-height: 17.5rem;
+}
+
+.filter-page .discussion-excerpt {
+  /* Clamp to 3 lines with ellipsis */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  /* Safety: keep long words from breaking layout */
+  word-break: break-word;
+  overflow-wrap: anywhere;
+}
+
+/* Make filter cards consistent height and align footer actions */
+.filter-page .discussions-grid {
+  align-items: stretch; /* stretch items to equal row height */
+}
+
+.filter-page .discussion-card {
+  display: flex;
+  flex-direction: column;
+  height: var(--filter-card-height);
+  max-height: var(--filter-card-height);
+}
+
+.filter-page .discussion-title {
+  /* Clamp titles to 2 lines for consistent heights */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.filter-page .discussion-stats { margin-top: auto; }
+.filter-page .hero-actions { margin-top: 0.75rem; }
+
+/* Keep author text to one line for consistency */
+.filter-page .stat-item {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.filter-page .categories-line {
+  margin: .25rem 0 .5rem;
+}
+
+.filter-page .categories-line .cat-label {
+  font-weight: 700;
+  color: var(--muted-text-color);
+}
+
+.filter-page .categories-line .cat-names {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+/* Prevent extremely long category strings from breaking layout */
+.filter-page .categories-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

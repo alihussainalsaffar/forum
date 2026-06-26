@@ -1,0 +1,272 @@
+/* Submit button */
+.home-btn-post {
+  width: 100%;
+  height: clamp(2.75rem, 6vh, 4.25rem);
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: clamp(1rem, 1.2vw + 0.5rem, 1.25rem);
+  font-weight: 600;
+  text-align: center;
+  vertical-align: auto;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.home-btn-post:hover {
+  background: var(--primary-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+.home-btn-post:active {
+  transform: translateY(0);
+}
+
+/* Submit button */
+.submit-btn {
+  width: 100%;
+  height: clamp(2.75rem, 6vh, 4.25rem);
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: clamp(1rem, 1.2vw + 0.5rem, 1.25rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submit-btn:hover {
+  background: var(--primary-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+.submit-btn:active {
+  transform: translateY(0);
+}
+
+/* Theme-aware Logout button */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: clamp(2.5rem, 5.5vh, 3.5rem);
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: clamp(0.95rem, 1.1vw + 0.45rem, 1.125rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  padding: clamp(8px, 0.8vw + 4px, 12px);
+}
+
+.login-btn:hover {
+  background: var(--login-btn-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+/* Submit button */
+.register-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  height: clamp(2.5rem, 5.5vh, 3.5rem);
+  background: var(--register-btn-color);
+  color: var(--text-color);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: clamp(0.95rem, 1.1vw + 0.45rem, 1.125rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 5px;
+  text-decoration: none;
+  font-weight: 600;
+  padding: clamp(8px, 0.8vw + 4px, 12px);
+}
+
+.register-btn:hover {
+  background: var(--register-btn-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+.register-btn:active {
+  transform: translateY(0);
+}
+
+/* Guest button styles */
+.guest-btn {
+  width: 100%;
+  height: clamp(2.25rem, 4.5vh, 3rem);
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+  border-radius: 0.5rem;
+  font-size: clamp(0.9rem, 1vw + 0.4rem, 1.05rem);
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(0.4rem, 0.6vw, 0.75rem);
+}
+
+.guest-btn:hover {
+  background: var(--primary-color);
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(var(--primary-rgb), 0.3);
+}
+
+.guest-icon {
+  width: clamp(0.9rem, 2.2vw, 1.1rem);
+  height: clamp(0.9rem, 2.2vw, 1.1rem);
+}
+
+/* Login page button spacing: make all buttons evenly spaced and full width */
+.login-card .submit-btn {
+  /* Uniform vertical spacing for Log In and footer buttons */
+  margin-top: 0.75rem !important;
+}
+
+.new-post-box .submit-btn {
+  background: transparent;
+  color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+.login-card .form-footer {
+  /* Remove extra gap so margins control spacing */
+  gap: 0;
+}
+
+.login-card .form-footer form {
+  /* Neutralize any utility margins like mb-05 inside footer */
+  margin: 0 !important;
+}
+
+/* Register page buttons: make login-btn match submit-btn look, and use register-btn class */
+.register-btn,
+.register-page .register-btn,
+.register-page .login-btn {
+  padding: 0.875rem 1.5rem;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #ffffff;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-top: 0.5rem;
+}
+
+.register-btn:hover,
+.register-page .register-btn:hover,
+.register-page .login-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+}
+
+.register-btn:active,
+.register-page .register-btn:active,
+.register-page .login-btn:active {
+  transform: translateY(0);
+}
+
+/* Theme-aware Logout button */
+.logout-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(2.25rem, 5vh, 3rem);
+  padding: 0 clamp(0.75rem, 1.2vw, 1rem);
+  border-radius: 0.5rem;
+  font-size: clamp(0.85rem, 0.9vw + 0.35rem, 0.95rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.12s ease, box-shadow 0.2s ease, background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  border: 1px solid transparent;
+}
+
+/* Light theme */
+body:not(.dark-mode) .logout-btn {
+  background: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+  border-color: var(--button-ghost-border);
+}
+
+body:not(.dark-mode) .logout-btn:hover {
+  background: var(--button-ghost-hover-bg);
+  border-color: var(--button-ghost-hover-border);
+  box-shadow: 0 4px 10px rgba(var(--black-rgb), 0.08);
+  transform: translateY(-1px);
+}
+
+body:not(.dark-mode) .logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 6px rgba(var(--black-rgb), 0.06);
+}
+
+/* Dark theme */
+body.dark-mode .logout-btn {
+  background: var(--button-ghost-bg);
+  color: var(--button-ghost-text);
+  border-color: var(--button-ghost-border);
+}
+
+body.dark-mode .logout-btn:hover {
+  background: var(--button-ghost-hover-bg);
+  border-color: var(--button-ghost-hover-border);
+  box-shadow: 0 6px 16px rgba(var(--black-rgb), 0.35);
+  transform: translateY(-1px);
+}
+
+body.dark-mode .logout-btn:active {
+  transform: translateY(0);
+  box-shadow: 0 3px 10px rgba(var(--black-rgb), 0.28);
+}
+
+.guest-btn {
+  margin-top: 0.75rem;
+}
+
+/* Submit button */
+.top-btn {
+  width: auto; /* ✅ Make button fit text */
+  height: 3rem;
+  padding: 0 1.25rem; /* ✅ Add horizontal spacing */
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+  border: none;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+
+.top-btn:hover {
+  background: var(--primary-hover-color);
+  transform: translateY(-1px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+.top-btn:active {
+  transform: translateY(0);
+}

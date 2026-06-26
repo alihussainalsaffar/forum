@@ -1,0 +1,234 @@
+/* Home page main content */
+.home-main {
+  position: relative;
+  z-index: 10;
+  padding: 2rem 1rem;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Hero section */
+.hero-section {
+  text-align: center;
+  margin-bottom: 4rem;
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.hero-content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.hero-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: clamp(3.5rem, 8vw, 5.5rem);
+  height: clamp(3.5rem, 8vw, 5.5rem);
+  background: rgba(var(--primary-rgb), 0.1);
+  border-radius: 50%;
+  margin-bottom: 1.5rem;
+  color: var(--primary-color);
+  animation: float 3s ease-in-out infinite;
+}
+
+.hero-title {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+.hero-title--sm {
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+}
+
+.hero-description {
+  font-size: clamp(1rem, 1.2vw + 0.5rem, 1.25rem);
+  color: var(--muted-text-color);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.cta-btn {
+  padding: clamp(0.6rem, 1.2vh, 0.9rem) clamp(1rem, 2.5vw, 2rem);
+  border-radius: 0.5rem;
+  font-size: clamp(0.95rem, 1vw + 0.35rem, 1.1rem);
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cta-btn.primary {
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+}
+
+.cta-btn.primary:hover {
+  background: var(--primary-hover-color);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px -5px rgba(var(--primary-rgb), 0.4);
+}
+
+.cta-btn.secondary {
+  background: transparent;
+  color: var(--primary-color);
+  text-align: center;
+  border: 1px solid var(--primary-color);
+  border-radius: 0.5rem;
+}
+
+.cta-btn.secondary:hover {
+  background: var(--primary-color);
+  color: var(--on-primary-color);
+  transform: translateY(-2px);
+}
+
+.new-post-box {
+  margin-top: 1rem;
+  /* adjust as needed */
+}
+
+
+/* Section titles */
+.section-title {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-color);
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+/* Home Page scoped helpers */
+.home-page .posts-wrap {
+  /* Use a wide content area but keep readable max width */
+  width: min(1200px, 95vw);
+  margin: 0 auto;
+  display: flex;
+  gap: 1.5rem;
+  align-items: flex-start;
+  /* Left align the columns instead of centering */
+  justify-content: flex-start;
+}
+
+.home-page .user-filters {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.home-page .post-header {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.home-page .post-title {
+  margin-top: .25rem;
+  word-break: break-word;
+  overflow-wrap: anywhere;
+  /* Keep very long titles from stretching the card height */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.home-page .post-meta {
+  font-size: .875rem;
+  opacity: .8;
+}
+
+.home-page .post-excerpt {
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  word-break: break-word;
+}
+
+.home-page .post-actions {
+  margin-top: auto;
+  justify-content: flex-end;
+}
+
+.home-page .post-stats {
+  display: flex;
+  gap: 1rem;
+  margin-top: .5rem;
+}
+
+.home-page .post-card {
+  display: flex;
+  flex-direction: column;
+  /* Allow content to define height but ensure a nice minimum */
+  min-height: clamp(240px, 32vh, 380px);
+  height: auto;
+  max-width: 100vw;
+  width: 100%;
+  /* Prevent inner content overflow from spilling outside the card */
+  overflow: hidden;
+}
+
+.home-page .post-card-fixed {
+  margin: 0 0 1rem 0;
+}
+
+
+.home-page .categories-line {
+  margin: .25rem 0 .5rem;
+}
+
+.home-page .categories-line .cat-label {
+  font-weight: 700;
+  color: var(--muted-text-color);
+}
+
+.home-page .categories-line .cat-names {
+  font-weight: 700;
+  color: var(--secondary-color);
+}
+
+/* Prevent extremely long category strings from breaking layout */
+.home-page .categories-line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Category picker */
+.categories-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 0.75rem;
+  margin-top: 0.25rem;
+}
+
+.category-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.6rem;
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  background: var(--surface-color);
+  color: var(--text-strong-color);
+  cursor: pointer;
+  user-select: none;
+}
+
+.category-checkbox input[type="checkbox"] {
+  accent-color: var(--primary-color);
+}

@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Post</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles.css">
+</head>
+
+<body class="post-page">
+    <div class="container">
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo-text">Forum</h1>
+                <form action="/" method="GET" class="back-home-form">
+                    <button type="submit" class="back-home-btn">Back Home</button>
+                </form>
+            </div>
+        </header>
+
+        <main class="home-main">
+            <section class="add-comment">
+                <h3>Create a New Post</h3>
+                <form method="POST" action="/create-post">
+                    <div class="form-group">
+                        <label class="form-label" for="title">Title</label>
+                        <input type="text" id="title" name="title" class="form-input" placeholder="Enter post title"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Pick Categories</label>
+                        <div class="categories-group">
+                            {{- range .Categories }}
+                            <label class="category-checkbox">
+                                <input type="checkbox" name="categories" value="{{ . }}">
+                                <span>{{ . }}</span>
+                            </label>
+                            {{- end }}
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="content">Content</label>
+                        <textarea id="content" name="content" class="form-input" placeholder="Write your post here..."
+                            rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Publish</button>
+                </form>
+            </section>
+        </main>
+    </div>
+</body>
+
+</html>
